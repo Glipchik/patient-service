@@ -9,7 +9,10 @@ namespace PatientService.DataAccess;
 
 public class PatientDbContext : DbContext
 {
-    public PatientDbContext(DbContextOptions<PatientDbContext> options) : base(options) { }
+    public PatientDbContext(DbContextOptions<PatientDbContext> options) : base(options) 
+    {
+        Database.EnsureCreated();
+    }
 
     public DbSet<Patient> Patients { get; set; } = null!;
 
