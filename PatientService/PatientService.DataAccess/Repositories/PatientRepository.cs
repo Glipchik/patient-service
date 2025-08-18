@@ -14,17 +14,17 @@ public class PatientRepository : IPatientRepository
         _context = context;
     }
 
-    public async Task<Patient?> GetByIdAsync(Guid id)
+    public async Task<Patient?> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        return await _context.Patients.FindAsync(id);
+        return await _context.Patients.FindAsync(id, ct);
     }
 
-    public async Task<IEnumerable<Patient>> GetAllAsync()
+    public async Task<IEnumerable<Patient>> GetAllAsync(CancellationToken ct)
     {
-        return await _context.Patients.ToListAsync();
+        return await _context.Patients.ToListAsync(ct);
     }
 
-    public async Task<IEnumerable<Patient>> GetByBirthdate(string comparator, DateOnly date)
+    public async Task<IEnumerable<Patient>> GetByBirthdate(string comparator, DateOnly date, CancellationToken ct)
     {
         var query = _context.Patients.AsQueryable();
 
@@ -38,36 +38,36 @@ public class PatientRepository : IPatientRepository
             _ => query.Where(p => p.BirthDate == date)
         };
 
-        return await query.ToListAsync();
+        return await query.ToListAsync(ct);
     }
 
-    public async Task<Patient> AddAsync(Patient patient)
+    public async Task<Patient> AddAsync(Patient patient, CancellationToken ct)
     {
         patient.IsActive = true;
-        var createdPatient = await _context.Patients.AddAsync(patient);
-        await _context.SaveChangesAsync();
+        var createdPatient = await _context.Patients.AddAsync(patient, ct);
+        await _context.SaveChangesAsync(ct);
 
         return createdPatient.Entity;
     }
 
-    public async Task<Patient> UpdateAsync(Patient patient)
+    public async Task<Patient> UpdateAsync(Patient patient, CancellationToken ct)
     {
         patient.IsActive = true;
         _context.Patients.Update(patient);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(ct);
 
         return patient;
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
-        var patient = await _context.Patients.FindAsync(id);
+        var patient = await _context.Patients.FindAsync(id, ct);
 
         if (patient != null)
         {
             patient.IsActive = false;
             _context.Patients.Update(patient);
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(ct);
         }
     }
 }

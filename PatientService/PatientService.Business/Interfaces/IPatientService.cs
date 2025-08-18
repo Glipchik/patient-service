@@ -4,10 +4,10 @@ namespace PatientService.Business.Interfaces;
 
 public interface IPatientService
 {
-    Task<PatientModel?> GetByIdAsync(Guid id);
-    Task<IEnumerable<PatientModel>> GetAllAsync();
-    Task<IEnumerable<PatientModel>> GetByBirthdate(string comparator, DateOnly date);
-    Task<PatientModel> AddAsync(CreatePatientModel patient);
-    Task<PatientModel> UpdateAsync(PatientModel patient);
-    Task DeleteAsync(Guid id);
+    Task<PatientModel?> GetByIdAsync(Guid id, CancellationToken ct);
+    Task<IEnumerable<PatientModel>> GetAllAsync(CancellationToken ct);
+    Task<IEnumerable<PatientModel>> GetByBirthdate(string comparator, DateOnly date, CancellationToken ct);
+    Task<PatientModel> AddAsync(CreatePatientModel patient, CancellationToken ct);
+    Task<PatientModel> UpdateAsync(PatientModel patient, CancellationToken ct);
+    Task DeleteAsync(Guid id, CancellationToken ct);
 }

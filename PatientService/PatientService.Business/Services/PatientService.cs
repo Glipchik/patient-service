@@ -17,43 +17,43 @@ public class PatientService : IPatientService
         _mapper = mapper;
     }
 
-    public async Task<PatientModel> AddAsync(CreatePatientModel patient)
+    public async Task<PatientModel> AddAsync(CreatePatientModel patient, CancellationToken ct)
     {
         var entity = _mapper.Map<Patient>(patient);
 
-        return _mapper.Map<PatientModel>(await _patientRepository.AddAsync(entity));
+        return _mapper.Map<PatientModel>(await _patientRepository.AddAsync(entity, ct));
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
-        await _patientRepository.DeleteAsync(id);
+        await _patientRepository.DeleteAsync(id, ct);
     }
 
-    public async Task<IEnumerable<PatientModel>> GetAllAsync()
+    public async Task<IEnumerable<PatientModel>> GetAllAsync(CancellationToken ct)
     {
-        var patients = await _patientRepository.GetAllAsync();
+        var patients = await _patientRepository.GetAllAsync(ct);
 
         return _mapper.Map<IEnumerable<PatientModel>>(patients);
     }
 
-    public async Task<IEnumerable<PatientModel>> GetByBirthdate(string comparator, DateOnly date)
+    public async Task<IEnumerable<PatientModel>> GetByBirthdate(string comparator, DateOnly date, CancellationToken ct)
     {
-        var patients = await _patientRepository.GetByBirthdate(comparator, date);
+        var patients = await _patientRepository.GetByBirthdate(comparator, date, ct);
 
         return _mapper.Map<IEnumerable<PatientModel>>(patients);
     }
 
-    public async Task<PatientModel?> GetByIdAsync(Guid id)
+    public async Task<PatientModel?> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        var patient = await _patientRepository.GetByIdAsync(id);
+        var patient = await _patientRepository.GetByIdAsync(id, ct);
 
         return _mapper.Map<PatientModel?>(patient);
     }
 
-    public async Task<PatientModel> UpdateAsync(PatientModel patient)
+    public async Task<PatientModel> UpdateAsync(PatientModel patient, CancellationToken ct)
     {
         var entity = _mapper.Map<Patient>(patient);
 
-        return _mapper.Map<PatientModel>(await _patientRepository.UpdateAsync(entity));
+        return _mapper.Map<PatientModel>(await _patientRepository.UpdateAsync(entity, ct));
     }
 }
