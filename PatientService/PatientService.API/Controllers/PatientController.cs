@@ -62,6 +62,15 @@ namespace PatientService.API.Controllers
             return _mapper.Map<PatientViewModel>(created);
         }
 
+        [HttpPost("batch")]
+        public async Task AddRange(IEnumerable<CreatePatientViewModel> createPatientViewModels, 
+            CancellationToken ct)
+        {
+            var patientModels = _mapper.Map<IEnumerable<CreatePatientModel>>(createPatientViewModels);
+            _logger.LogInformation("Adding batch of {Count} patients", patientModels.Count());
+            await _patientService.AddRangeAsync(patientModels, ct);
+        }
+
         [HttpPut("{id:guid}")]
         public async Task<PatientViewModel> Update(Guid id, UpdatePatientViewModel updatePatientViewModel,
             CancellationToken ct)

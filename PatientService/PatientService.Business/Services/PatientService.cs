@@ -24,6 +24,12 @@ public class PatientService : IPatientService
         return _mapper.Map<PatientModel>(await _patientRepository.AddAsync(entity, ct));
     }
 
+    public async Task AddRangeAsync(IEnumerable<CreatePatientModel> patients, CancellationToken ct)
+    {
+        var entities = _mapper.Map<IEnumerable<Patient>>(patients);
+        await _patientRepository.AddRangeAsync(entities, ct);
+    }
+
     public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
         await _patientRepository.DeleteAsync(id, ct);

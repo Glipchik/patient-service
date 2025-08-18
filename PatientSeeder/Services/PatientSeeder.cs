@@ -17,6 +17,7 @@ internal class PatientSeeder
 
     public async Task SeedPatients(CancellationToken ct, int count = 100)
     {
+        var patients = new List<CreatePatientDto>();
         for (int i = 0; i < count; i++)
         {
             Random random = new();
@@ -33,11 +34,12 @@ internal class PatientSeeder
                 Gender = (Gender)gender,
                 BirthDate = DateOnly.FromDateTime(DateTime.Now.AddYears(-(100 - age)).AddDays(i)),
             };
-
-
-            var content = new StringContent(JsonConvert.SerializeObject(patient), Encoding.UTF8,
-                MediaTypeNames.Application.Json);
-            await _client.PostAsync("patient", content, ct);
+            patients.Add(patient);
         }
+
+
+        var content = new StringContent(JsonConvert.SerializeObject(patients), Encoding.UTF8,
+            MediaTypeNames.Application.Json);
+        await _client.PostAsync("patient/batch", content, ct);
     }
 }

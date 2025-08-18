@@ -21,6 +21,7 @@ A RESTful API service built with ASP.NET Core 8 that provides comprehensive pati
 - `GET /Patient` - Retrieve all patients or filter by birthdate
 - `GET /Patient/{id}` - Get patient by ID
 - `POST /Patient` - Create new patient
+- `POST /Patient/batch` - Create a list of patients
 - `PUT /Patient/{id}` - Update existing patient
 - `DELETE /Patient/{id}` - Delete patient
 
@@ -48,7 +49,6 @@ The `GET /Patient?birthdate={parameter}` endpoint implements FHIR-compliant date
 GET /Patient?birthdate=1990-01-01          // Patients born on January 1, 1990
 GET /Patient?birthdate=gt1990-01-01        // Patients born after January 1, 1990
 GET /Patient?birthdate=le1985-12-31        // Patients born on or before December 31, 1985
-GET /Patient?birthdate=ge2000-01-01&le2010-12-31  // Patients born between 2000-2010
 ```
 
 ## Docker Support

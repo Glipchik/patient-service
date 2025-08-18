@@ -50,6 +50,14 @@ public class PatientRepository : IPatientRepository
         return createdPatient.Entity;
     }
 
+    public async Task AddRangeAsync(IEnumerable<Patient> patients, CancellationToken ct)
+    {
+        foreach (var patient in patients)
+            patient.IsActive = true;
+        await _context.Patients.AddRangeAsync(patients, ct);
+        await _context.SaveChangesAsync(ct);
+    }
+
     public async Task<Patient> UpdateAsync(Patient patient, CancellationToken ct)
     {
         patient.IsActive = true;
