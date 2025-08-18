@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PatientService.DataAccess.Entities;
 using PatientService.DataAccess.Interfaces;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace PatientService.DataAccess.Repositories;
 
@@ -21,6 +22,23 @@ public class PatientRepository : IPatientRepository
     public async Task<IEnumerable<Patient>> GetAllAsync()
     {
         return await _context.Patients.ToListAsync();
+    }
+
+    public async Task<IEnumerable<Patient>> GetByBirthdate(string comparator, DateOnly date)
+    {
+        var query = _context.Patients.AsQueryable();
+
+        query = comparator switch
+        {
+            "eq" => query.Where(p => p.BirthDate == date),
+            "gt" => query.Where(p => p.BirthDate > date),
+            "ge" => query.Where(p => p.BirthDate >= date),
+            "lt" => query.Where(p => p.BirthDate < date),
+            "le" => query.Where(p => p.BirthDate <= date),
+            _ => query.Where(p => p.BirthDate == date)
+        };
+
+        return await query.ToListAsync();
     }
 
     public async Task<Patient> AddAsync(Patient patient)

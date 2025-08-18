@@ -36,6 +36,13 @@ public class PatientService : IPatientService
         return _mapper.Map<IEnumerable<PatientModel>>(patients);
     }
 
+    public async Task<IEnumerable<PatientModel>> GetByBirthdate(string comparator, DateOnly date)
+    {
+        var patients = await _patientRepository.GetByBirthdate(comparator, date);
+
+        return _mapper.Map<IEnumerable<PatientModel>>(patients);
+    }
+
     public async Task<PatientModel?> GetByIdAsync(Guid id)
     {
         var patient = await _patientRepository.GetByIdAsync(id);

@@ -1,8 +1,10 @@
-using Microsoft.AspNetCore.Mvc;
-using PatientService.Business.Interfaces;
-using PatientService.API.ViewModels;
 using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using PatientService.API.Parsers;
+using PatientService.API.ViewModels;
+using PatientService.Business.Interfaces;
 using PatientService.Business.Models;
+using PatientService.DataAccess.Entities;
 
 namespace PatientService.API.Controllers
 {
@@ -21,11 +23,24 @@ namespace PatientService.API.Controllers
             _logger = logger;
         }
 
+        /// <summary>
+        /// Searches for patients based on their birthdate.
+        /// Example: GET /Patient?birthdate=gt1990-01-01
+        /// </summary>
+        /// <param name="birthdate">Date search parameter with optional comparator prefix (e.g., 'gt', 'le').</param>
         [HttpGet]
-        public async Task<IEnumerable<PatientViewModel>> GetAll()
+        public async Task<IEnumerable<PatientViewModel>> GetPatientsByBirthdateAsync([FromQuery] string? birthdate = null)
         {
-            var patients = await _patientService.GetAllAsync();
-            return _mapper.Map<IEnumerable<PatientViewModel>>(patients);
+            if (!string.IsNullOrEmpty(birthdate))
+            {
+                (string comparator, DateOnly date) = DateParameterParser.Parse(birthdate);
+
+                var patients = await _patientService.GetByBirthdate(comparator, date);
+                return _mapper.Map<IEnumerable<PatientViewModel>>(patients);
+            }
+
+            var allPatients = await _patientService.GetAllAsync();
+            return _mapper.Map<IEnumerable<PatientViewModel>>(allPatients);
         }
 
         [HttpGet("{id:guid}")]
