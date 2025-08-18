@@ -23,16 +23,20 @@ public class PatientRepository : IPatientRepository
         return await _context.Patients.ToListAsync();
     }
 
-    public async Task AddAsync(Patient patient)
+    public async Task<Patient> AddAsync(Patient patient)
     {
-        await _context.Patients.AddAsync(patient);
+        var createdPatient = await _context.Patients.AddAsync(patient);
         await _context.SaveChangesAsync();
+
+        return createdPatient.Entity;
     }
 
-    public async Task UpdateAsync(Patient patient)
+    public async Task<Patient> UpdateAsync(Patient patient)
     {
         _context.Patients.Update(patient);
         await _context.SaveChangesAsync();
+
+        return patient;
     }
 
     public async Task DeleteAsync(Guid id)

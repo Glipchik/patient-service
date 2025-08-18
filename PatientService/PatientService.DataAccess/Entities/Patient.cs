@@ -7,7 +7,7 @@ namespace PatientService.DataAccess.Entities;
 public record Patient : ISoftDelete
 {
     public Guid Id { get; set; }
-    public Name Name { get; set; } = new Name();
+    public Name Name { get; set; } = new();
     public Gender Gender { get; set; }
     public DateTime BirthDate { get; set; }
 
