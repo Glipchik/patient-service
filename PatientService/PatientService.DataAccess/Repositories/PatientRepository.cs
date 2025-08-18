@@ -25,6 +25,7 @@ public class PatientRepository : IPatientRepository
 
     public async Task<Patient> AddAsync(Patient patient)
     {
+        patient.IsActive = true;
         var createdPatient = await _context.Patients.AddAsync(patient);
         await _context.SaveChangesAsync();
 
@@ -33,6 +34,7 @@ public class PatientRepository : IPatientRepository
 
     public async Task<Patient> UpdateAsync(Patient patient)
     {
+        patient.IsActive = true;
         _context.Patients.Update(patient);
         await _context.SaveChangesAsync();
 
@@ -42,9 +44,11 @@ public class PatientRepository : IPatientRepository
     public async Task DeleteAsync(Guid id)
     {
         var patient = await _context.Patients.FindAsync(id);
+
         if (patient != null)
         {
-            _context.Patients.Remove(patient);
+            patient.IsActive = false;
+            _context.Patients.Update(patient);
             await _context.SaveChangesAsync();
         }
     }

@@ -8,8 +8,8 @@ public class ModelProfile : Profile
 {
     public ModelProfile()
     {
-        CreateMap<Patient, PatientModel>();
+        CreateMap<Patient, PatientModel>().ReverseMap();
         CreateMap<CreatePatientModel, Patient>();
-        CreateMap<PatientModel, Patient>();
+        CreateMap<Name, NameModel>().ReverseMap();
     }
 }

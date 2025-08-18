@@ -36,9 +36,9 @@ namespace PatientService.API.Controllers
         }
 
         [HttpPost]
-        public async Task<PatientViewModel> Add(PatientViewModel patientViewModel)
+        public async Task<PatientViewModel> Add(CreatePatientViewModel createPatientViewModel)
         {
-            var patientModel = _mapper.Map<PatientModel>(patientViewModel);
+            var patientModel = _mapper.Map<CreatePatientModel>(createPatientViewModel);
 
             _logger.LogInformation("Adding new patient with Name {Name}", patientModel.Name);
             var created = await _patientService.AddAsync(patientModel);
@@ -46,7 +46,7 @@ namespace PatientService.API.Controllers
         }
 
         [HttpPut("{id:guid}")]
-        public async Task<PatientViewModel> Update(Guid id, UpdateViewModel updatePatientViewModel)
+        public async Task<PatientViewModel> Update(Guid id, UpdatePatientViewModel updatePatientViewModel)
         {
             var patientModel = _mapper.Map<PatientModel>(updatePatientViewModel);
             patientModel.Id = id;

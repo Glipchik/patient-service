@@ -6,7 +6,7 @@ public interface IPatientService
 {
     Task<PatientModel?> GetByIdAsync(Guid id);
     Task<IEnumerable<PatientModel>> GetAllAsync();
-    Task<PatientModel> AddAsync(PatientModel patient);
+    Task<PatientModel> AddAsync(CreatePatientModel patient);
     Task<PatientModel> UpdateAsync(PatientModel patient);
     Task DeleteAsync(Guid id);
 }

@@ -17,7 +17,7 @@ public class PatientService : IPatientService
         _mapper = mapper;
     }
 
-    public async Task<PatientModel> AddAsync(PatientModel patient)
+    public async Task<PatientModel> AddAsync(CreatePatientModel patient)
     {
         var entity = _mapper.Map<Patient>(patient);
 

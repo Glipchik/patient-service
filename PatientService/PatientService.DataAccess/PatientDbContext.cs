@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PatientService.DataAccess.Configurations;
+using PatientService.DataAccess.Converters;
 using PatientService.DataAccess.Entities;
 using PatientService.Shared.Interfaces.General;
 using System.Linq.Expressions;
@@ -29,5 +30,16 @@ public class PatientDbContext : DbContext
         }
 
         modelBuilder.ApplyConfiguration(new PatientConfiguration());
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder builder)
+    {
+
+        builder.Properties<DateOnly>()
+            .HaveConversion<DateOnlyConverter>()
+            .HaveColumnType("date");
+
+        base.ConfigureConventions(builder);
+
     }
 }
