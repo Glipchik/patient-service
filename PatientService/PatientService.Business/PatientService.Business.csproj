@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PatientService.DataAccess\PatientService.DataAccess.csproj" />
+  </ItemGroup>
+
 </Project>
