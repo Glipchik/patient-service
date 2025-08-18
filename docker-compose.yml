@@ -1,0 +1,50 @@
+services:
+  patients-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: patients-db
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: passwordStrong@
+      MSSQL_PID: Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - patients-db-data:/var/opt/mssql
+    networks:
+      - patient-network
+
+  patient-service:
+    build:
+      context: ./PatientService
+      dockerfile: Dockerfile
+    container_name: patient-service
+    ports:
+      - "7230:80"
+      - "7231:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=patients-db;Database=patients_db;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true
+    depends_on:
+      - patients-db
+    networks:
+      - patient-network
+
+  patient-seeder:
+    build:
+      context: ./PatientSeeder
+      dockerfile: Dockerfile
+    container_name: patient-seeder
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=patients-db;Database=patients_db;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true
+    depends_on:
+      - patients-db
+      - patient-service
+    networks:
+      - patient-network
+
+volumes:
+  patients-db-data:
+
+networks:
+  patient-network:
+    driver: bridge

@@ -6,12 +6,14 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-
 # This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["PatientService.API/PatientService.API.csproj", "PatientService.API/"]
+COPY ["PatientService.Business/PatientService.Business.csproj", "PatientService.Business/"]
+COPY ["PatientService.DataAccess/PatientService.DataAccess.csproj", "PatientService.DataAccess/"]
+COPY ["PatientService.Shared/PatientService.Shared.csproj", "PatientService.Shared/"]
 RUN dotnet restore "./PatientService.API/PatientService.API.csproj"
 COPY . .
 WORKDIR "/src/PatientService.API"
